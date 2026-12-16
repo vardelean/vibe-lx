@@ -11,7 +11,7 @@ seven envelope curves. The Box App turns the RESONA BOX into a dedicated Vibe LX
 pages of four large controls, the envelope curves shown by name, and the footswitch for
 on/off.
 
-![The Vibe LX App, page 2](box/images/screen.png)
+![The Vibe LX App running on the RESONA BOX](box/images/screen.png)
 
 ## Repository Structure
 
