@@ -68,6 +68,7 @@ const uint16_t kTileEdit = RESONA_RGB(58, 42, 14);
 const uint16_t kInk = RESONA_RGB(232, 227, 211);
 const uint16_t kDim = RESONA_RGB(84, 90, 108);
 const uint16_t kFaint = RESONA_RGB(44, 50, 64);
+const uint16_t kTrack = RESONA_RGB(78, 88, 112);   // unlit ring dots and curve axes: visible on the Box
 const uint16_t kAmber = RESONA_RGB(255, 160, 0);
 const uint16_t kCyan = RESONA_RGB(39, 206, 212);
 const uint16_t kRed = RESONA_RGB(240, 70, 60);
@@ -229,8 +230,8 @@ uint32_t page_of(uint32_t i) { return i / kPerPage; }
 void draw_envelope(const resona_ui *ui, int32_t x, int32_t y, uint32_t zone, uint16_t ink, uint16_t acc)
 {
     const int32_t w = 44, h = 36, x0 = x + kRingX - w / 2, y0 = y + kRingY - h / 2;
-    ui->rect(ui->ctx, x0, y0 + h, w + 1, 1, kFaint);   // level axis
-    ui->rect(ui->ctx, x0, y0, 1, h + 1, kFaint);       // speed axis
+    ui->rect(ui->ctx, x0, y0 + h, w + 1, 2, kTrack);   // level axis
+    ui->rect(ui->ctx, x0, y0, 2, h + 1, kTrack);       // speed axis
     if (zone == 0) {
         ui->rect(ui->ctx, x0, y0 + h, w + 1, 2, acc);  // always the lowest speed
     } else {
@@ -243,9 +244,10 @@ void draw_envelope(const resona_ui *ui, int32_t x, int32_t y, uint32_t zone, uin
             xy[2 * k] = (int16_t)(x0 + k * w / 8);
             xy[2 * k + 1] = (int16_t)(y0 + h - yy * h / 1000);
         }
-        for (int32_t k = 0; k < 8; ++k) {
-            resona_ui_line(ui, xy[2 * k], xy[2 * k + 1], xy[2 * k + 2], xy[2 * k + 3], acc);
-            resona_ui_line(ui, xy[2 * k], xy[2 * k + 1] + 1, xy[2 * k + 2], xy[2 * k + 3] + 1, acc);
+        for (int32_t k = 0; k < 8; ++k) {   // three pixels thick
+            for (int32_t d = -1; d <= 1; ++d) {
+                resona_ui_line(ui, xy[2 * k], xy[2 * k + 1] + d, xy[2 * k + 2], xy[2 * k + 3] + d, acc);
+            }
         }
     }
     // The name, large: "LOG", or "INV LOG" with a smaller "INV" for the inverted curves.
@@ -265,8 +267,8 @@ void draw_tile(const State *st, const resona_ui *ui, uint32_t i)
     const int32_t x = 1 + (int32_t)(at % 2) * 160, y = 25 + (int32_t)(at / 2) * 73;
     const bool sel = i == st->s.selected;
     const bool edit = sel && st->editing;
-    const bool live = st->ready && st->s.on;
-    const uint16_t acc = live ? (sel ? kAmber : kCyan) : kDim;
+    // Rings and curves stay bright; only bypass dims them (NO PACK has its own red status).
+    const uint16_t acc = st->s.on ? (sel ? kAmber : kCyan) : kDim;
     // While editing, the value itself turns amber: that is what Encoder 1 now changes.
     const uint16_t ink = edit ? kAmber : (st->s.on ? kInk : kDim);
     const float v = st->s.value[i];
@@ -283,8 +285,9 @@ void draw_tile(const State *st, const resona_ui *ui, uint32_t i)
     const float t = (v - kParams[i].min) / (kParams[i].max - kParams[i].min);
     const uint32_t lit = 1u + (uint32_t)iround(clampf(t, 0.0f, 1.0f) * 16.0f);
     const int32_t cx = x + kRingX, cy = y + kRingY;
-    resona_ui_dots(ui, cx, cy, kRingR, kRingR, -135, 270, 17, 17, 3, kFaint);
-    resona_ui_dots(ui, cx, cy, kRingR, kRingR, -135, 270, 17, lit, 3, acc);
+    const uint32_t dot = sel ? 5u : 4u;   // the chosen control's ring is bolder
+    resona_ui_dots(ui, cx, cy, kRingR, kRingR, -135, 270, 17, 17, dot, kTrack);
+    resona_ui_dots(ui, cx, cy, kRingR, kRingR, -135, 270, 17, lit, dot, acc);
 
     // The value, large, with its unit beside it (smaller when a long value needs the room).
     char buf[16];
@@ -332,9 +335,11 @@ void draw(State *st)
     }
     draw_meters(st, ui);
 
-    // Status chip: ON, BYPASS, or NO PACK.
-    const char *chip = !st->ready ? "NO PACK" : (st->s.on ? "ON" : "BYPASS");
-    const uint16_t cc = !st->ready ? kRed : (st->s.on ? kCyan : kDim);
+    // Status chip: ON, BYPASS, NO PACK, or PREVIEW. Lab's preview cannot load packs at all and
+    // answers UNSUPPORTED; the Box answers PACK_ID when the Sound Module is not installed.
+    const bool preview = !st->ready && st->error == RESONA_ERR_UNSUPPORTED;
+    const char *chip = preview ? "PREVIEW" : (!st->ready ? "NO PACK" : (st->s.on ? "ON" : "BYPASS"));
+    const uint16_t cc = preview ? kDim : (!st->ready ? kRed : (st->s.on ? kCyan : kDim));
     ui->rect(ui->ctx, 244, 4, 72, 16, cc);
     text_center(ui, 280, 9, 1, kBg, chip);
 
@@ -342,10 +347,16 @@ void draw(State *st)
 
     if (!st->ready) {
         char msg[64];
-        P->format(msg, sizeof msg, "VIBE LX PACK: %s", resona_error_string(st->error));
+        if (preview) {
+            P->format(msg, sizeof msg, "LAB PREVIEW: THE EFFECT ITSELF RUNS ON THE BOX");
+        } else if (st->error == RESONA_ERR_PACK_ID) {
+            P->format(msg, sizeof msg, "INSTALL THE VIBE LX SOUND MODULE (%s)", kPackId);
+        } else {
+            P->format(msg, sizeof msg, "VIBE LX PACK: %s", resona_error_string(st->error));
+        }
         upper(msg);
         ui->rect(ui->ctx, 0, 161, 320, 11, kBg);
-        ui->text(ui->ctx, 6, 163, 1, kRed, msg);
+        ui->text(ui->ctx, 6, 163, 1, preview ? kDim : kRed, msg);
     }
     P->screen_present(0, 0, 0, 0);
     st->dirty = 0;

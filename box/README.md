@@ -53,7 +53,10 @@ USB and Bluetooth audio still play through to the output.
 
 The two small squares next to the title show which page you are on. The **IN** and **OUT**
 meters show the Box's levels, and the status box shows **ON**, **BYPASS** or **NO PACK**.
+In the Resona Lab preview it shows **PREVIEW**: the preview runs the screen and controls,
+but the effect itself only plays on the Box.
 
 ## Changes
 
+- 0.1.1: Brighter rings and envelope curve: the ring track is visible, the chosen control's ring is bolder, and only bypass dims them. Clearer status: PREVIEW in Resona Lab, and an install hint when the Sound Module is missing.
 - 0.1.0: First version.
