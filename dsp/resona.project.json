@@ -1,0 +1,12 @@
+{
+  "name": "Vibe LX",
+  "id": "org.vard.vibe-lx",
+  "version": "0.8.6",
+  "api": 1,
+  "description": "Rotary speaker (Leslie-style) for RESONA BOX: Doppler treble horn, rotating bass baffle and speed that follows your playing, with seven envelope curves.",
+  "sources": [
+    "src/dsp.cpp",
+    "src/ui.cpp",
+    "src/main.cpp"
+  ]
+}

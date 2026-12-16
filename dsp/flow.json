@@ -1,0 +1,444 @@
+{
+  "version": 1,
+  "graph": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "input",
+        "kind": "input",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {},
+        "expose": {},
+        "options": {}
+      },
+      {
+        "id": "output",
+        "kind": "output",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {},
+        "expose": {},
+        "options": {}
+      },
+      {
+        "id": "mixer1",
+        "kind": "mixer",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {
+          "mix": 85.0
+        },
+        "expose": {
+          "labmod_mix_anchor": false,
+          "labmod_mix_depth": false,
+          "labmod_mix_max": false,
+          "labmod_mix_min": false,
+          "labmod_mix_span": false,
+          "mix": true
+        },
+        "options": {},
+        "box": {
+          "mix": {
+            "slot": 7,
+            "label": "Mix"
+          }
+        }
+      },
+      {
+        "id": "lrxover1",
+        "kind": "lrxover",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {
+          "freq": 800.0
+        },
+        "expose": {
+          "freq": false,
+          "labmod_freq_anchor": false,
+          "labmod_freq_depth": false,
+          "labmod_freq_max": false,
+          "labmod_freq_min": false,
+          "labmod_freq_span": false
+        },
+        "options": {}
+      },
+      {
+        "id": "lrxover2",
+        "kind": "lrxover",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {
+          "freq": 200.0
+        },
+        "expose": {
+          "freq": false,
+          "labmod_freq_anchor": false,
+          "labmod_freq_depth": false,
+          "labmod_freq_max": false,
+          "labmod_freq_min": false,
+          "labmod_freq_span": false
+        },
+        "options": {}
+      },
+      {
+        "id": "hornam1",
+        "kind": "hornam",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {
+          "depth": 7.2
+        },
+        "expose": {
+          "depth": false,
+          "labmod_depth_anchor": false,
+          "labmod_depth_depth": false,
+          "labmod_depth_max": false,
+          "labmod_depth_min": false,
+          "labmod_depth_span": false,
+          "side": false
+        },
+        "options": {}
+      },
+      {
+        "id": "hornlpf1",
+        "kind": "hornlpf",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {
+          "center": 2100.0,
+          "depth": 1.32
+        },
+        "expose": {
+          "center": false,
+          "depth": false,
+          "labmod_center_anchor": false,
+          "labmod_center_depth": false,
+          "labmod_center_max": false,
+          "labmod_center_min": false,
+          "labmod_center_span": false,
+          "labmod_depth_anchor": false,
+          "labmod_depth_depth": false,
+          "labmod_depth_max": false,
+          "labmod_depth_min": false,
+          "labmod_depth_span": false,
+          "side": false
+        },
+        "options": {}
+      },
+      {
+        "id": "hornpeak1",
+        "kind": "hornpeak",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {
+          "freq": 1890.0
+        },
+        "expose": {
+          "freq": false,
+          "gain": false,
+          "labmod_freq_anchor": false,
+          "labmod_freq_depth": false,
+          "labmod_freq_max": false,
+          "labmod_freq_min": false,
+          "labmod_freq_span": false,
+          "labmod_gain_anchor": false,
+          "labmod_gain_depth": false,
+          "labmod_gain_max": false,
+          "labmod_gain_min": false,
+          "labmod_gain_span": false
+        },
+        "options": {}
+      },
+      {
+        "id": "invert1",
+        "kind": "invert",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {},
+        "expose": {},
+        "options": {}
+      },
+      {
+        "id": "bassam1",
+        "kind": "bassam",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {
+          "depth": 7.2
+        },
+        "expose": {
+          "depth": false,
+          "labmod_depth_anchor": false,
+          "labmod_depth_depth": false,
+          "labmod_depth_max": false,
+          "labmod_depth_min": false,
+          "labmod_depth_span": false
+        },
+        "options": {}
+      },
+      {
+        "id": "rotmix1",
+        "kind": "rotmix",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {
+          "balance": 36.0
+        },
+        "expose": {
+          "balance": true,
+          "labmod_balance_anchor": false,
+          "labmod_balance_depth": false,
+          "labmod_balance_max": false,
+          "labmod_balance_min": false,
+          "labmod_balance_span": false
+        },
+        "options": {},
+        "box": {
+          "balance": {
+            "slot": 6,
+            "label": "Balance"
+          }
+        }
+      },
+      {
+        "id": "gain1",
+        "kind": "gain",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {
+          "level": -29.8
+        },
+        "expose": {
+          "labmod_level_anchor": false,
+          "labmod_level_depth": false,
+          "labmod_level_max": false,
+          "labmod_level_min": false,
+          "labmod_level_span": false,
+          "level": true
+        },
+        "options": {},
+        "box": {
+          "level": {
+            "slot": 0,
+            "label": "Gain"
+          }
+        }
+      },
+      {
+        "id": "hornlag1",
+        "kind": "hornlag",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {
+          "amount": 96.0,
+          "side": 0.0
+        },
+        "expose": {
+          "amount": false,
+          "labmod_amount_anchor": false,
+          "labmod_amount_depth": false,
+          "labmod_amount_max": false,
+          "labmod_amount_min": false,
+          "labmod_amount_span": false,
+          "side": false
+        },
+        "options": {}
+      },
+      {
+        "id": "speedenv1",
+        "kind": "speedenv",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {
+          "attack": 6.4,
+          "release": 1056.0,
+          "sens": 65.0,
+          "slope": 82.71
+        },
+        "expose": {
+          "attack": false,
+          "labmod_attack_anchor": false,
+          "labmod_attack_depth": false,
+          "labmod_attack_max": false,
+          "labmod_attack_min": false,
+          "labmod_attack_span": false,
+          "labmod_release_anchor": false,
+          "labmod_release_depth": false,
+          "labmod_release_max": false,
+          "labmod_release_min": false,
+          "labmod_release_span": false,
+          "labmod_sens_anchor": false,
+          "labmod_sens_depth": false,
+          "labmod_sens_max": false,
+          "labmod_sens_min": false,
+          "labmod_sens_span": false,
+          "release": false,
+          "sens": true,
+          "slope": true
+        },
+        "options": {},
+        "box": {
+          "sens": {
+            "slot": 5,
+            "label": "Sensitivity"
+          },
+          "slope": {
+            "slot": 4,
+            "label": "Envelope"
+          }
+        }
+      },
+      {
+        "id": "rotarymotor1",
+        "kind": "rotarymotor",
+        "x": 0.0,
+        "y": 0.0,
+        "params": {
+          "max": 5.07,
+          "min": 2.72
+        },
+        "expose": {
+          "labmod_max_anchor": false,
+          "labmod_max_depth": false,
+          "labmod_max_max": false,
+          "labmod_max_min": false,
+          "labmod_max_span": false,
+          "labmod_min_anchor": false,
+          "labmod_min_depth": false,
+          "labmod_min_max": false,
+          "labmod_min_min": false,
+          "labmod_min_span": false,
+          "max": true,
+          "min": true
+        },
+        "options": {},
+        "box": {
+          "max": {
+            "slot": 3,
+            "label": "Speed Max"
+          },
+          "min": {
+            "slot": 2,
+            "label": "Speed Min"
+          }
+        }
+      }
+    ],
+    "cables": [
+      {
+        "from": "hornam1.out",
+        "to": "hornlpf1.in"
+      },
+      {
+        "from": "hornlpf1.out",
+        "to": "hornpeak1.in"
+      },
+      {
+        "from": "lrxover1.low",
+        "to": "lrxover2.in"
+      },
+      {
+        "from": "lrxover2.high",
+        "to": "invert1.in"
+      },
+      {
+        "from": "invert1.out",
+        "to": "bassam1.in"
+      },
+      {
+        "from": "hornpeak1.out",
+        "to": "rotmix1.treble"
+      },
+      {
+        "from": "rotmix1.out",
+        "to": "mixer1.b"
+      },
+      {
+        "from": "bassam1.out",
+        "to": "rotmix1.bass"
+      },
+      {
+        "from": "lrxover2.low",
+        "to": "rotmix1.bass"
+      },
+      {
+        "from": "input.out",
+        "to": "gain1.in"
+      },
+      {
+        "from": "gain1.out",
+        "to": "lrxover1.in"
+      },
+      {
+        "from": "gain1.out",
+        "to": "mixer1.a"
+      },
+      {
+        "from": "lrxover1.high",
+        "to": "hornlag1.in"
+      },
+      {
+        "from": "hornlag1.out",
+        "to": "hornam1.in"
+      },
+      {
+        "from": "gain1.out",
+        "to": "speedenv1.in"
+      },
+      {
+        "from": "mixer1.out",
+        "to": "output.in"
+      },
+      {
+        "from": "speedenv1.out",
+        "to": "rotarymotor1.env"
+      },
+      {
+        "from": "rotarymotor1.angle",
+        "to": "hornlag1.mod"
+      },
+      {
+        "from": "rotarymotor1.angle",
+        "to": "hornam1.mod"
+      },
+      {
+        "from": "rotarymotor1.angle",
+        "to": "hornlpf1.mod"
+      },
+      {
+        "from": "rotarymotor1.angle",
+        "to": "bassam1.mod"
+      }
+    ],
+    "links": [
+      {
+        "id": "link1",
+        "slot": 1,
+        "label": "Modulation",
+        "members": [
+          {
+            "node": "hornam1",
+            "param": "depth",
+            "min": 0.0,
+            "max": 24.0
+          },
+          {
+            "node": "bassam1",
+            "param": "depth",
+            "min": 0.0,
+            "max": 24.0
+          }
+        ]
+      }
+    ]
+  },
+  "synced": {
+    "flow": "9bc0c9a7d14c7464",
+    "code": "9caab1f2ec1393bf",
+    "generated": true
+  },
+  "presentation": {
+    "description": "Rotary speaker simulation (App Note 9, Fig. 3): tube waveshaper, 800 Hz LR crossover, treble horn with delay, AM, tone LPF and 2 kHz response for the left and right microphones, bass rotor with 200 Hz split, balance and dry/wet mix."
+  }
+}

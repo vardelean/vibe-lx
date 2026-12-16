@@ -1,0 +1,22 @@
+# Publish only the project itself. Everything at the top level is ignored except these:
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/dsp/
+!/box/
+
+# Inside dsp/ and box/: no build output, local agent notes, copied SDK guides or dev notes.
+build/
+docs/
+AGENTS.md
+CLAUDE.md
+DEVELOPING.md
+.resona-sdk-staging/
+.resona-sdk-backup/
+.resona-sdk-lock-*
+.vscode/
+__pycache__/
+
+# Logo layers (made by the local art/logo.py); only the covers are published.
+/dsp/images/logo-*.png

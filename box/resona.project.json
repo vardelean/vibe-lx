@@ -1,0 +1,11 @@
+{
+  "name": "Vibe LX App",
+  "id": "org.vard.vibe-lx-app",
+  "version": "0.1.0",
+  "api": 1,
+  "description": "Turns RESONA BOX into a dedicated Vibe LX rotary pedal: large two-page display, envelope curves shown by name, footswitch on/off. Needs the Vibe LX Sound Module.",
+  "kind": "app",
+  "sources": [
+    "src/app.cpp"
+  ]
+}
