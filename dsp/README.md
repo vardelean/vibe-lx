@@ -52,6 +52,18 @@ envelope's attack (10 ms) and release (300 ms) are set there too.
 On the Box, ENC1 turns to select a control and clicks to change page; turning ENC2 changes
 the selected control.
 
+## Using it in RBOX95
+
+If you run the RBOX95 Box App, Vibe LX may show as **ID ?** in its ADD EFFECT list, with
+"Install effect using web manager". RBOX95 does not know this effect's ID yet. Save it once
+in the RBOX95 Web Manager (https://asibal.github.io/rbox95/web/):
+
+1. Close Resona Lab and other MIDI programs, then connect your Box on that page.
+2. Select the installed effect **Vibe LX**.
+3. Upload the Vibe LX `.rpk` file, or type the ID `org.vard.vibe-lx`, and click **Save**.
+
+Vibe LX can then be added from RBOX95's ADD EFFECT list.
+
 ## Changes
 
 - 0.8.6: Envelope status now displays seven text labels on screen instead of numeric values.
